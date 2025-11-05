@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "validation-plan-toolkit"
+version = "0.1.0"
+description = "YAML → Markdown validation plan generator with evidence scaffolding"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+  { name = "VPT Team" }
+]
+dependencies = [
+  "pyyaml",
+  "jinja2",
+  "markdown",
+  "pydantic",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff",
+  "mypy",
+  "pytest",
+  "types-PyYAML",
+]
+
+[project.scripts]
+vpt = "vpt.cli:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.setuptools.packages.find]
+include = ["vpt*"]
+exclude = ["tests*", "examples*", "artifacts*"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_optional = true
+show_error_codes = true
+

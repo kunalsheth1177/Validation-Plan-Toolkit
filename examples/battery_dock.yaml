@@ -1,0 +1,30 @@
+title: Battery Dock Validation Plan
+ids:
+  prefix: EV_2025
+preconditions:
+  - DUT firmware v1.4.2 installed
+  - Lab ambient temperature 20-25 C
+  - Calibrated multimeter available
+steps:
+  - Inspect dock connectors for debris and damage
+  - Verify dock detects battery insertion within 2 seconds
+  - Measure charge current at 1C ±5%
+  - Validate thermal throttling engages above 45 C
+  - Ensure LED indicators reflect charging states (idle, charging, fault)
+  - Power cycle dock and confirm state recovery
+oracles:
+  - No visible arcing or smoke during charging
+  - Battery temperature remains below 50 C
+  - Charge complete within 120 minutes at room temperature
+pass_fail:
+  - All oracles satisfied; deviations documented with rationale
+hazards:
+  - "Overtemperature during charge; mitigation: thermal cutoff and monitoring"
+  - "Reverse polarity insertion; mitigation: keyed connector and diode protection"
+owners:
+  - qa_owner@example.com
+  - hardware_lead@example.com
+links:
+  - https://example.com/hw/battery-dock-spec
+  - https://example.com/qa/test-procedure
+

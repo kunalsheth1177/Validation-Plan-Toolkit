@@ -1,0 +1,9 @@
+pyyaml
+jinja2
+markdown
+pytest
+ruff
+mypy
+pydantic
+types-PyYAML
+

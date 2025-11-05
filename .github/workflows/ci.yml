@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[dev]
+      - name: Lint
+        run: ruff check .
+      - name: Type check
+        run: mypy .
+      - name: Test
+        run: pytest -q
+      - name: Generate plan and evidence
+        run: |
+          python -m vpt.cli generate \
+            --in examples/battery_dock.yaml \
+            --out artifacts/plan.md \
+            --evidence-dir artifacts/EV_CI_0001
+      - name: Upload plan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-plan
+          path: artifacts/plan.md
+

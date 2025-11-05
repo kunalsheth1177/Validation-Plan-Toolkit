@@ -1,0 +1,59 @@
+
+# {{ plan.title }}
+
+## Preconditions
+{% if plan.preconditions %}
+{% for item in plan.preconditions %}- {{ item }}
+{% endfor %}
+{% else %}- None
+{% endif %}
+
+## Procedure
+{% if plan.steps %}
+{% for step in plan.steps %}1. {{ step }}
+{% endfor %}
+{% else %}- No steps provided
+{% endif %}
+
+## Oracles
+{% if plan.oracles %}
+{% for item in plan.oracles %}- {{ item }}
+{% endfor %}
+{% else %}- None
+{% endif %}
+
+## Pass/Fail Criteria
+{% if plan.pass_fail %}
+{% for item in plan.pass_fail %}- {{ item }}
+{% endfor %}
+{% else %}- None
+{% endif %}
+
+## Hazards & Mitigations
+{% if plan.hazards %}
+{% for item in plan.hazards %}- {{ item }}
+{% endfor %}
+{% else %}- None
+{% endif %}
+
+## Evidence Checklist
+{% if evidence_items %}
+{% for ev in evidence_items %}- [ ] {{ ev.id }} — {{ ev.label }}
+{% endfor %}
+{% else %}- None
+{% endif %}
+
+## Owners
+{% if plan.owners %}
+{% for owner in plan.owners %}- {{ owner }}
+{% endfor %}
+{% else %}- None
+{% endif %}
+
+## Links
+{% if plan.links %}
+{% for link in plan.links %}- {{ link }}
+{% endfor %}
+{% else %}- None
+{% endif %}
+
